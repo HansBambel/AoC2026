@@ -1,5 +1,5 @@
 from functools import cache
-from itertools import product
+from itertools import chain, product
 from pathlib import Path
 
 input_data = []
@@ -37,15 +37,13 @@ def solve(input_file: str):
     data_file = Path(__file__).with_name(input_file).read_text()
     input_data = data_file.replace("[", "").replace("]", "").split(" ")
 
-    instructions_3 = product(input_data, repeat=3)
-    instructions_2 = product(input_data, repeat=2)
-    instructions_1 = input_data
+    all_numbers = []
+    for i in range(2, 4):
+        instructions = product(input_data, repeat=i)
+        all_numbers.append([int(calc("0", instruction)) for instruction in instructions])
+    all_numbers.append([int(calc("0", instruction)) for instruction in input_data])
 
-    numbers_1 = [int(calc("0", instruction)) for instruction in instructions_1]
-    numbers_2 = [int(calc("0", instruction)) for instruction in instructions_2]
-    numbers_3 = [int(calc("0", instruction)) for instruction in instructions_3]
-    all_numbers = numbers_1 + numbers_2 + numbers_3
-    all_numbers = list(set(all_numbers))
+    all_numbers = list(set(chain(*all_numbers)))
 
     return sum(all_numbers)
 

@@ -26,7 +26,7 @@ types = ["python"]
 id = "ruff check"
 name = "ruff check"
 language = "system"
-entry = "uv run ruff check"
+entry = "uv run ruff check --fix"
 types = ["python"]
 
 [[repos.hooks]]
